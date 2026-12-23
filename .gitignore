@@ -1,0 +1,12 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs & telemetry dumps
+*.log
+*.jsonl
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

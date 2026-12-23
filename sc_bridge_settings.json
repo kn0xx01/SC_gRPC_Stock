@@ -1,0 +1,12 @@
+{
+  "grpc_host": "127.0.0.1",
+  "grpc_port": 2942,
+  "grpc_passphrase": "",
+  "master_gain_pct": 76,
+  "m1_gain_pct": 100,
+  "m2_gain_pct": 50,
+  "motor_output_enabled": true,
+  "use_v2_profiles": false,
+  "sidebar_open": true,
+  "actionmaps_path": ""
+}

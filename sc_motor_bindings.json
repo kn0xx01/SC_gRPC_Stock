@@ -1,0 +1,160 @@
+{
+  "g_force_threshold": 9.5,
+  "g_force_hysteresis": 0.4,
+  "g_force_onset_ms": 400,
+  "ducking_enabled": true,
+  "ducking_pct": 40,
+  "handle_cap_pct": 55,
+  "profile_mode": "auto",
+  "manual_style": "Military",
+  "manual_size": "Light",
+  "manual_profile_name": "Light Military",
+  "g_force_ranges": [
+    {
+      "min_g": 6.5,
+      "max_g": 10.5,
+      "pattern_id": "sc_gforce_heartbeat",
+      "enabled": true,
+      "priority": "P2"
+    },
+    {
+      "min_g": 10.6,
+      "max_g": 35.0,
+      "pattern_id": "sc_gforce_heartbeat_copy_735",
+      "enabled": true,
+      "priority": "P1"
+    }
+  ],
+  "events": {
+    "engine_start": {
+      "pattern_id": "res_engine_start",
+      "enabled": true,
+      "priority": "P1"
+    },
+    "engine_off": {
+      "pattern_id": "res_engine_off",
+      "enabled": true,
+      "priority": "P1"
+    },
+    "mode_nav": {
+      "pattern_id": "sc_mm_2x",
+      "enabled": true,
+      "priority": "P1"
+    },
+    "mode_scm": {
+      "pattern_id": "sc_mm_2x",
+      "enabled": true,
+      "priority": "P1"
+    },
+    "mode_stealth": {
+      "pattern_id": "res_mode_nav",
+      "enabled": true,
+      "priority": "P1"
+    },
+    "gear_deploy": {
+      "pattern_id": "sc_gear_cycle",
+      "enabled": true,
+      "priority": "P1"
+    },
+    "gear_retract": {
+      "pattern_id": "res_gear_retract",
+      "enabled": true,
+      "priority": "P1"
+    },
+    "vtol_moving": {
+      "pattern_id": "res_door_open",
+      "enabled": true,
+      "priority": "P1"
+    },
+    "touchdown": {
+      "pattern_id": "sc_landed_3x",
+      "enabled": true,
+      "priority": "P0"
+    },
+    "takeoff": {
+      "pattern_id": "res_boost_dash",
+      "enabled": true,
+      "priority": "P1"
+    },
+    "boost_active": {
+      "pattern_id": "sc_boost_kick",
+      "enabled": true,
+      "priority": "P2"
+    },
+    "boost_critical": {
+      "pattern_id": "sc_boost_crit_pulse",
+      "enabled": true,
+      "priority": "P1"
+    },
+    "g_force": {
+      "pattern_id": "res_high_g",
+      "enabled": false,
+      "priority": "P2"
+    },
+    "gunfire": {
+      "pattern_id": "res_gatling",
+      "enabled": true,
+      "priority": "P2"
+    },
+    "stick_shaker": {
+      "pattern_id": "sc_stick_shaker",
+      "enabled": true,
+      "priority": "P2"
+    },
+    "hull_hit": {
+      "pattern_id": "res_hull_hit",
+      "enabled": true,
+      "priority": "P0"
+    },
+    "shield_hit_minor": {
+      "pattern_id": "res_shield_hit",
+      "enabled": true,
+      "priority": "P0"
+    },
+    "shield_hit_major": {
+      "pattern_id": "res_hull_hit",
+      "enabled": true,
+      "priority": "P0"
+    },
+    "missile_lock": {
+      "pattern_id": "res_missile_lock",
+      "enabled": false,
+      "priority": "P1"
+    },
+    "overheat_warn": {
+      "pattern_id": "res_overheat_warning",
+      "enabled": false,
+      "priority": "P1"
+    },
+    "quantum_spool": {
+      "pattern_id": "res_quantum_spool_jump",
+      "enabled": true,
+      "priority": "P2"
+    },
+    "quantum_jump": {
+      "pattern_id": "res_boost_dash",
+      "enabled": true,
+      "priority": "P1"
+    },
+    "quantum_travel": {
+      "pattern_id": "sc_qt_spool",
+      "enabled": false,
+      "priority": "P2"
+    },
+    "gear_moving": {
+      "pattern_id": "sc_gear_cycle",
+      "enabled": false,
+      "priority": "P1"
+    },
+    "landed_cue": {
+      "pattern_id": "sc_landed_3x",
+      "enabled": false,
+      "priority": "P0"
+    },
+    "master_mode_change": {
+      "pattern_id": "sc_mm_2x",
+      "enabled": false,
+      "priority": "P1"
+    }
+  }
+}
