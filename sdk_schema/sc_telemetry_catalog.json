@@ -1,0 +1,1841 @@
+{
+  "version": 1,
+  "source": "sc_grpc_bridge.py:_SCHEMA_SPEC + local_toml:fields.toml",
+  "sdk_repo": "https://github.com/cig-oss/starcitizen-sdk",
+  "fields": [
+    {
+      "path": "actor.environment.ambient_radiation_rate",
+      "label": "Ambient Radiation",
+      "category": "Actor / Environment",
+      "type": "float",
+      "unit": "rem/s",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ambient_radiation"
+    },
+    {
+      "path": "actor.environment.breathable_atmosphere",
+      "label": "Breathable Atmosphere",
+      "category": "Actor / Environment",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=breathable"
+    },
+    {
+      "path": "actor.environment.external_temperature",
+      "label": "External Temperature",
+      "category": "Actor / Environment",
+      "type": "float",
+      "unit": "\u00b0C",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ext_temp"
+    },
+    {
+      "path": "actor.state.crew_role",
+      "label": "Crew Role",
+      "category": "Actor / State",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "ActorCrewRole",
+      "enum_values": [
+        "PILOT",
+        "GUNNER",
+        "CREW"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=crew_role"
+    },
+    {
+      "path": "actor.state.crime_stat",
+      "label": "CrimeStat",
+      "category": "Actor / State",
+      "type": "int",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=crime_stat"
+    },
+    {
+      "path": "actor.state.location.armistice_zone",
+      "id": "armistice_zone",
+      "label": "Armistice Zone",
+      "category": "Actor / State",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=armistice_zone"
+    },
+    {
+      "path": "actor.state.locomotion",
+      "label": "Locomotion State",
+      "category": "Actor / State",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "ActorLocomotionState",
+      "enum_values": [
+        "ON_FOOT",
+        "EVA",
+        "SEATED"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=locomotion"
+    },
+    {
+      "path": "actor.state.operator_mode",
+      "label": "Operator Mode",
+      "category": "Actor / State",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "ActorOperatorMode",
+      "enum_values": [
+        "INACTIVE",
+        "FLIGHT",
+        "COMBAT",
+        "TURRET",
+        "MISSILE",
+        "SCANNING",
+        "MINING",
+        "QUANTUM_NAVIGATION",
+        "REFUEL",
+        "SALVAGE"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=operator_mode"
+    },
+    {
+      "path": "actor.state.player_name",
+      "id": "player_name",
+      "label": "Player Name",
+      "category": "Actor / State",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=player_name"
+    },
+    {
+      "path": "actor.state.seat_name",
+      "id": "seat_name",
+      "label": "Seat Name",
+      "category": "Actor / State",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=seat_name"
+    },
+    {
+      "path": "actor.state.uec_balance",
+      "id": "uec",
+      "label": "UEC Balance",
+      "category": "Actor / State",
+      "type": "int",
+      "unit": "aUEC",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=uec"
+    },
+    {
+      "path": "actor.vitals.body_temperature",
+      "label": "Body Temperature",
+      "category": "Actor / Vitals",
+      "type": "gauge",
+      "unit": "\u00b0",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=body_temp"
+    },
+    {
+      "path": "actor.vitals.body_temperature.current",
+      "label": "Body Temperature (Current)",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "\u00b0C",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": "Current value of actor.vitals.body_temperature"
+    },
+    {
+      "path": "actor.vitals.body_temperature.max",
+      "label": "Body Temperature (Max)",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "\u00b0C",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": "Maximum value of actor.vitals.body_temperature"
+    },
+    {
+      "path": "actor.vitals.gravity",
+      "id": "gravity",
+      "label": "Local Gravity",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "G",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=gravity"
+    },
+    {
+      "path": "actor.vitals.health",
+      "label": "Health",
+      "category": "Actor / Vitals",
+      "type": "gauge",
+      "unit": "cur/max",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=health"
+    },
+    {
+      "path": "actor.vitals.health.current",
+      "label": "Health (Current)",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": "Current value of actor.vitals.health"
+    },
+    {
+      "path": "actor.vitals.health.max",
+      "label": "Health (Max)",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": "Maximum value of actor.vitals.health"
+    },
+    {
+      "path": "actor.vitals.heart_rate",
+      "label": "Heart Rate",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "BPM",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=heart_rate"
+    },
+    {
+      "path": "actor.vitals.hunger",
+      "label": "Hunger",
+      "category": "Actor / Vitals",
+      "type": "gauge",
+      "unit": "cur/max",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=hunger"
+    },
+    {
+      "path": "actor.vitals.hunger.current",
+      "label": "Hunger (Current)",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": "Current value of actor.vitals.hunger"
+    },
+    {
+      "path": "actor.vitals.hunger.max",
+      "label": "Hunger (Max)",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": "Maximum value of actor.vitals.hunger"
+    },
+    {
+      "path": "actor.vitals.intoxication_level",
+      "id": "intoxication",
+      "label": "Intoxication Level",
+      "category": "Actor / Vitals",
+      "type": "int",
+      "unit": "0..1",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=intoxication"
+    },
+    {
+      "path": "actor.vitals.oxygen",
+      "label": "Blood Oxygen",
+      "category": "Actor / Vitals",
+      "type": "gauge",
+      "unit": "%",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=oxygen"
+    },
+    {
+      "path": "actor.vitals.oxygen.current",
+      "label": "Oxygen (Current)",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": "Current value of actor.vitals.oxygen"
+    },
+    {
+      "path": "actor.vitals.oxygen.max",
+      "label": "Oxygen (Max)",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": "Maximum value of actor.vitals.oxygen"
+    },
+    {
+      "path": "actor.vitals.pressure",
+      "id": "pressure",
+      "label": "Atmospheric Pressure",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "hPa",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=pressure"
+    },
+    {
+      "path": "actor.vitals.thirst",
+      "label": "Thirst",
+      "category": "Actor / Vitals",
+      "type": "gauge",
+      "unit": "cur/max",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=thirst"
+    },
+    {
+      "path": "actor.vitals.thirst.current",
+      "label": "Thirst (Current)",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": "Current value of actor.vitals.thirst"
+    },
+    {
+      "path": "actor.vitals.thirst.max",
+      "label": "Thirst (Max)",
+      "category": "Actor / Vitals",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": "Maximum value of actor.vitals.thirst"
+    },
+    {
+      "path": "force_feedback.angular.x.damping",
+      "id": "ff_ang_x_damp",
+      "label": "Pitch Damping",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_ang_x_damp"
+    },
+    {
+      "path": "force_feedback.angular.x.resistance",
+      "id": "ff_ang_x_res",
+      "label": "Pitch Resistance",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_ang_x_res"
+    },
+    {
+      "path": "force_feedback.angular.y.damping",
+      "id": "ff_ang_y_damp",
+      "label": "Roll Damping",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_ang_y_damp"
+    },
+    {
+      "path": "force_feedback.angular.y.resistance",
+      "id": "ff_ang_y_res",
+      "label": "Roll Resistance",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_ang_y_res"
+    },
+    {
+      "path": "force_feedback.angular.z.damping",
+      "id": "ff_ang_z_damp",
+      "label": "Yaw Damping",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_ang_z_damp"
+    },
+    {
+      "path": "force_feedback.angular.z.resistance",
+      "id": "ff_ang_z_res",
+      "label": "Yaw Resistance",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_ang_z_res"
+    },
+    {
+      "path": "force_feedback.gunfire",
+      "label": "Gunfire Recoil",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ff_gunfire"
+    },
+    {
+      "path": "force_feedback.linear.x.damping",
+      "id": "ff_lin_x_damp",
+      "label": "Lateral Damping",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_lin_x_damp"
+    },
+    {
+      "path": "force_feedback.linear.x.resistance",
+      "id": "ff_lin_x_res",
+      "label": "Lateral Resistance",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_lin_x_res"
+    },
+    {
+      "path": "force_feedback.linear.y.damping",
+      "id": "ff_lin_y_damp",
+      "label": "Longitudinal Damping",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_lin_y_damp"
+    },
+    {
+      "path": "force_feedback.linear.y.resistance",
+      "id": "ff_lin_y_res",
+      "label": "Longitudinal Resistance",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_lin_y_res"
+    },
+    {
+      "path": "force_feedback.linear.z.damping",
+      "id": "ff_lin_z_damp",
+      "label": "Vertical Damping",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_lin_z_damp"
+    },
+    {
+      "path": "force_feedback.linear.z.resistance",
+      "id": "ff_lin_z_res",
+      "label": "Vertical Resistance",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ff_lin_z_res"
+    },
+    {
+      "path": "force_feedback.stick_shaker",
+      "label": "Stick Shaker",
+      "category": "Force Feedback",
+      "type": "float",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ff_stick_shaker"
+    },
+    {
+      "path": "game.debug.fps",
+      "id": "fps",
+      "label": "Frame Rate",
+      "category": "Game",
+      "type": "float",
+      "unit": "fps",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=fps"
+    },
+    {
+      "path": "game.debug.frame_time_ms",
+      "id": "frame_ms",
+      "label": "Frame Time",
+      "category": "Game",
+      "type": "float",
+      "unit": "ms",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=frame_ms"
+    },
+    {
+      "path": "game.debug.gpu_ms",
+      "id": "gpu_ms",
+      "label": "GPU Frame Time",
+      "category": "Game",
+      "type": "float",
+      "unit": "ms",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=gpu_ms"
+    },
+    {
+      "path": "game.debug.main_thread_ms",
+      "id": "main_ms",
+      "label": "Main Thread Time",
+      "category": "Game",
+      "type": "float",
+      "unit": "ms",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=main_ms"
+    },
+    {
+      "path": "game.debug.network.packet_loss_percent",
+      "id": "packet_loss",
+      "label": "Packet Loss",
+      "category": "Game",
+      "type": "float",
+      "unit": "%",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=packet_loss"
+    },
+    {
+      "path": "game.debug.network.ping_ms",
+      "id": "ping",
+      "label": "Ping",
+      "category": "Game",
+      "type": "float",
+      "unit": "ms",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ping"
+    },
+    {
+      "path": "game.debug.render_thread_ms",
+      "id": "render_ms",
+      "label": "Render Thread Time",
+      "category": "Game",
+      "type": "float",
+      "unit": "ms",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=render_ms"
+    },
+    {
+      "path": "game.debug.server.fps",
+      "id": "server_fps",
+      "label": "Server Frame Rate",
+      "category": "Game",
+      "type": "float",
+      "unit": "fps",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=server_fps"
+    },
+    {
+      "path": "game.debug.vram.used_mb",
+      "id": "vram",
+      "label": "Video Memory Used",
+      "category": "Game",
+      "type": "int",
+      "unit": "MB",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=vram"
+    },
+    {
+      "path": "game.menu_open",
+      "label": "Menu Open",
+      "category": "Game",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": ""
+    },
+    {
+      "path": "game.state",
+      "label": "State",
+      "category": "Game",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "GameState",
+      "enum_values": [
+        "FRONT_END",
+        "LOADING",
+        "IN_GAME"
+      ],
+      "source": "bridge_schema",
+      "description": "Enum GameState"
+    },
+    {
+      "path": "header.game_time_unix_ms",
+      "label": "Game Time Unix Ms",
+      "category": "Header",
+      "type": "int",
+      "unit": "ms",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": ""
+    },
+    {
+      "path": "header.sequence",
+      "label": "Sequence",
+      "category": "Header",
+      "type": "int",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": ""
+    },
+    {
+      "path": "ActivePresetName",
+      "id": "wpn_preset_name",
+      "label": "Active Weapon Preset",
+      "category": "Other",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=wpn_preset_name"
+    },
+    {
+      "path": "AllPowerOn",
+      "id": "pwr_all",
+      "label": "All Power Systems",
+      "category": "Other",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_power_toggle'} | id=pwr_all"
+    },
+    {
+      "path": "CountermeasureAmount(DECOY)",
+      "id": "wpn_decoys",
+      "label": "Decoy Charges",
+      "category": "Other",
+      "type": "int",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=wpn_decoys"
+    },
+    {
+      "path": "CountermeasureAmount(NOISE)",
+      "id": "wpn_noise",
+      "label": "Noise Charges",
+      "category": "Other",
+      "type": "int",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=wpn_noise"
+    },
+    {
+      "path": "FirstPresent(turret.light_amplification, vehicle.state.flight.settings.flight_light_amplification)",
+      "id": "light_amp",
+      "label": "Light Amplification",
+      "category": "Other",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_light_amplification_toggle'} | id=light_amp"
+    },
+    {
+      "path": "LocationJurisdiction",
+      "id": "jurisdiction",
+      "label": "Jurisdiction",
+      "category": "Other",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=jurisdiction"
+    },
+    {
+      "path": "LocationLocal",
+      "id": "location",
+      "label": "Location",
+      "category": "Other",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=location"
+    },
+    {
+      "path": "LocationSystem",
+      "id": "location_system",
+      "label": "Star System",
+      "category": "Other",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=location_system"
+    },
+    {
+      "path": "ReadyWeaponCount",
+      "id": "wpn_ready_count",
+      "label": "Weapons Ready To Fire",
+      "category": "Other",
+      "type": "int",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=wpn_ready_count"
+    },
+    {
+      "path": "ShieldFace(BACK)",
+      "id": "shield_back",
+      "label": "Back Shield",
+      "category": "Other",
+      "type": "float",
+      "unit": "%",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=shield_back"
+    },
+    {
+      "path": "ShieldFace(FRONT)",
+      "id": "shield_front",
+      "label": "Front Shield",
+      "category": "Other",
+      "type": "float",
+      "unit": "%",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=shield_front"
+    },
+    {
+      "path": "ShieldFace(LEFT)",
+      "id": "shield_left",
+      "label": "Left Shield",
+      "category": "Other",
+      "type": "float",
+      "unit": "%",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=shield_left"
+    },
+    {
+      "path": "ShieldFace(RIGHT)",
+      "id": "shield_right",
+      "label": "Right Shield",
+      "category": "Other",
+      "type": "float",
+      "unit": "%",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=shield_right"
+    },
+    {
+      "path": "TotalWeaponCount",
+      "id": "wpn_total_count",
+      "label": "Weapons Installed",
+      "category": "Other",
+      "type": "int",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=wpn_total_count"
+    },
+    {
+      "path": "turret.light_amplification",
+      "id": "turret_light_amp",
+      "label": "Turret Light Amplification",
+      "category": "Other",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=turret_light_amp"
+    },
+    {
+      "path": "vehicle.state.annunciators.cool",
+      "label": "Cooling Annunciator",
+      "category": "Vehicle / Annunciators",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "AnnunciatorState",
+      "enum_values": [
+        "NOMINAL",
+        "OFF",
+        "MINOR_FLASHING",
+        "MINOR_ON",
+        "MAJOR_FLASHING",
+        "MAJOR_ON"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ann_cool"
+    },
+    {
+      "path": "vehicle.state.annunciators.hit",
+      "label": "Hit Annunciator",
+      "category": "Vehicle / Annunciators",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "AnnunciatorState",
+      "enum_values": [
+        "NOMINAL",
+        "OFF",
+        "MINOR_FLASHING",
+        "MINOR_ON",
+        "MAJOR_FLASHING",
+        "MAJOR_ON"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ann_hit"
+    },
+    {
+      "path": "vehicle.state.annunciators.misl",
+      "label": "Missile Annunciator",
+      "category": "Vehicle / Annunciators",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "AnnunciatorState",
+      "enum_values": [
+        "NOMINAL",
+        "OFF",
+        "MINOR_FLASHING",
+        "MINOR_ON",
+        "MAJOR_FLASHING",
+        "MAJOR_ON"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ann_misl"
+    },
+    {
+      "path": "vehicle.state.annunciators.prox",
+      "label": "Proximity Annunciator",
+      "category": "Vehicle / Annunciators",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "AnnunciatorState",
+      "enum_values": [
+        "NOMINAL",
+        "OFF",
+        "MINOR_FLASHING",
+        "MINOR_ON",
+        "MAJOR_FLASHING",
+        "MAJOR_ON"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ann_prox"
+    },
+    {
+      "path": "vehicle.state.annunciators.pwr",
+      "label": "Power Annunciator",
+      "category": "Vehicle / Annunciators",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "AnnunciatorState",
+      "enum_values": [
+        "NOMINAL",
+        "OFF",
+        "MINOR_FLASHING",
+        "MINOR_ON",
+        "MAJOR_FLASHING",
+        "MAJOR_ON"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ann_pwr"
+    },
+    {
+      "path": "vehicle.state.annunciators.qdrv",
+      "label": "Quantum Drive Annunciator",
+      "category": "Vehicle / Annunciators",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "AnnunciatorState",
+      "enum_values": [
+        "NOMINAL",
+        "OFF",
+        "MINOR_FLASHING",
+        "MINOR_ON",
+        "MAJOR_FLASHING",
+        "MAJOR_ON"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ann_qdrv"
+    },
+    {
+      "path": "vehicle.state.annunciators.radr",
+      "label": "Radar Annunciator",
+      "category": "Vehicle / Annunciators",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "AnnunciatorState",
+      "enum_values": [
+        "NOMINAL",
+        "OFF",
+        "MINOR_FLASHING",
+        "MINOR_ON",
+        "MAJOR_FLASHING",
+        "MAJOR_ON"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ann_radr"
+    },
+    {
+      "path": "vehicle.state.annunciators.shld",
+      "label": "Shields Annunciator",
+      "category": "Vehicle / Annunciators",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "AnnunciatorState",
+      "enum_values": [
+        "NOMINAL",
+        "OFF",
+        "MINOR_FLASHING",
+        "MINOR_ON",
+        "MAJOR_FLASHING",
+        "MAJOR_ON"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ann_shld"
+    },
+    {
+      "path": "vehicle.state.annunciators.thr",
+      "label": "Thrusters Annunciator",
+      "category": "Vehicle / Annunciators",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "AnnunciatorState",
+      "enum_values": [
+        "NOMINAL",
+        "OFF",
+        "MINOR_FLASHING",
+        "MINOR_ON",
+        "MAJOR_FLASHING",
+        "MAJOR_ON"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ann_thr"
+    },
+    {
+      "path": "vehicle.state.annunciators.wpn",
+      "label": "Weapons Annunciator",
+      "category": "Vehicle / Annunciators",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "AnnunciatorState",
+      "enum_values": [
+        "NOMINAL",
+        "OFF",
+        "MINOR_FLASHING",
+        "MINOR_ON",
+        "MAJOR_FLASHING",
+        "MAJOR_ON"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=ann_wpn"
+    },
+    {
+      "path": "vehicle.state.flight.settings.advanced_hud_enabled_nav",
+      "id": "hud_adv_nav",
+      "label": "Advanced HUD (NAV)",
+      "category": "Vehicle / Flight",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=hud_adv_nav"
+    },
+    {
+      "path": "vehicle.state.flight.settings.advanced_hud_enabled_scm",
+      "id": "hud_adv_scm",
+      "label": "Advanced HUD (SCM)",
+      "category": "Vehicle / Flight",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=hud_adv_scm"
+    },
+    {
+      "path": "vehicle.state.flight.settings.advanced_hud_labels",
+      "id": "hud_labels",
+      "label": "Advanced HUD Labels",
+      "category": "Vehicle / Flight",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=hud_labels"
+    },
+    {
+      "path": "vehicle.state.flight.settings.course_prediction",
+      "id": "course_prediction",
+      "label": "Course Prediction",
+      "category": "Vehicle / Flight",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=course_prediction"
+    },
+    {
+      "path": "vehicle.state.flight.settings.flight_light_amplification",
+      "id": "flight_light_amp",
+      "label": "Cockpit Light Amplification",
+      "category": "Vehicle / Flight",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=flight_light_amp"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_command_behaviour",
+      "id": "ifcs_command_behaviour",
+      "label": "Command Behaviour",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_ifcs_command_toggle'} | id=ifcs_command_behaviour"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_core",
+      "id": "ifcs_core",
+      "label": "IFCS Core",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_ifcs_core_toggle'} | id=ifcs_core"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_coupled",
+      "id": "ifcs_coupled",
+      "label": "Decoupled Flight Mode",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': {'action': 'v_ifcs_vector_decoupling_toggle', 'invert': True}} | id=ifcs_coupled"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_cruise_mode",
+      "id": "ifcs_cruise",
+      "label": "Cruise Control",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_ifcs_throttle_swap_mode'} | id=ifcs_cruise"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_esp",
+      "id": "ifcs_esp",
+      "label": "Enhanced Stick Precision",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_ifcs_toggle_esp'} | id=ifcs_esp"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_g_safe",
+      "id": "ifcs_g_safe",
+      "label": "G-Safe",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_ifcs_toggle_gforce_safety'} | id=ifcs_g_safe"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_g_safe_disabled_by_boost",
+      "id": "ifcs_g_safe_boost_off",
+      "label": "G-Safe Disabled By Boost",
+      "category": "Vehicle / Flight",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ifcs_g_safe_boost_off"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_gravity_compensation",
+      "id": "ifcs_gravity_comp",
+      "label": "Gravity Compensation",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_ifcs_gravity_compensation_toggle'} | id=ifcs_gravity_comp"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_proximity_assist",
+      "id": "ifcs_prox_assist",
+      "label": "Proximity Assist",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_ifcs_proximity_assist_toggle'} | id=ifcs_prox_assist"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_proximity_assist_landing",
+      "id": "ifcs_prox_assist_landing",
+      "label": "Proximity Assist (Landing)",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ifcs_prox_assist_landing"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_spacebreak_enables_boost",
+      "id": "ifcs_spacebrake_boost",
+      "label": "Spacebrake Engages Boost",
+      "category": "Vehicle / Flight",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=ifcs_spacebrake_boost"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_speed_limiter",
+      "id": "ifcs_speed_limiter",
+      "label": "Speed Limiter",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "m/s",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_ifcs_speed_limiter_toggle'} | id=ifcs_speed_limiter"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_stability",
+      "id": "ifcs_stability",
+      "label": "Stability Assist",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_ifcs_stability_toggle'} | id=ifcs_stability"
+    },
+    {
+      "path": "vehicle.state.flight.settings.ifcs_wind_compensation",
+      "id": "ifcs_wind_comp",
+      "label": "Wind Compensation",
+      "category": "Vehicle / Flight",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_ifcs_wind_compensation_toggle'} | id=ifcs_wind_comp"
+    },
+    {
+      "path": "vehicle.state.flight.state.gear",
+      "label": "Landing Gear",
+      "category": "Vehicle / Flight State",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "DeploymentState",
+      "enum_values": [
+        "RETRACTED",
+        "DEPLOYING",
+        "DEPLOYED",
+        "RETRACTING"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access={'Toggle': 'v_toggle_landing_system'} | id=gear"
+    },
+    {
+      "path": "vehicle.state.flight.state.is_landed",
+      "label": "Landed",
+      "category": "Vehicle / Flight State",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=is_landed"
+    },
+    {
+      "path": "vehicle.state.flight.state.transformation",
+      "id": "transformation",
+      "label": "Transformation",
+      "category": "Vehicle / Flight State",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Cycle': {'forward': 'v_transform_deploy', 'back': 'v_transform_retract'}} | id=transformation"
+    },
+    {
+      "path": "vehicle.state.flight.state.vtol",
+      "label": "VTOL Thrusters",
+      "category": "Vehicle / Flight State",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "DeploymentState",
+      "enum_values": [
+        "RETRACTED",
+        "DEPLOYING",
+        "DEPLOYED",
+        "RETRACTING"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access={'Toggle': 'v_vtol_toggle'} | id=vtol"
+    },
+    {
+      "path": "vehicle.state.class_name",
+      "label": "Vehicle Class",
+      "category": "Vehicle / Identity & State",
+      "type": "string",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=veh_class"
+    },
+    {
+      "path": "vehicle.state.doors.lock_state",
+      "id": "doors_lock",
+      "label": "Door Locks",
+      "category": "Vehicle / Identity & State",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_toggle_all_doorlocks'} | id=doors_lock"
+    },
+    {
+      "path": "vehicle.state.doors.open_state",
+      "id": "doors_open",
+      "label": "Doors",
+      "category": "Vehicle / Identity & State",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_toggle_all_doors'} | id=doors_open"
+    },
+    {
+      "path": "vehicle.state.health",
+      "label": "Hull Health",
+      "category": "Vehicle / Identity & State",
+      "type": "float",
+      "unit": "%",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=hull"
+    },
+    {
+      "path": "vehicle.state.lights_enabled",
+      "label": "Exterior Lights",
+      "category": "Vehicle / Identity & State",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access={'Toggle': 'v_lights'} | id=lights"
+    },
+    {
+      "path": "vehicle.state.manufacturer",
+      "label": "Manufacturer",
+      "category": "Vehicle / Identity & State",
+      "type": "string",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=veh_manufacturer"
+    },
+    {
+      "path": "vehicle.state.name",
+      "label": "Vehicle Name",
+      "category": "Vehicle / Identity & State",
+      "type": "string",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=veh_name"
+    },
+    {
+      "path": "vehicle.state.type",
+      "label": "Vehicle Type",
+      "category": "Vehicle / Identity & State",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "VehicleType",
+      "enum_values": [
+        "SPACESHIP",
+        "GROUND",
+        "GRAVLEV",
+        "BOAT"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=veh_type"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.altitude",
+      "label": "Altitude",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "m",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=alt"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.atmospheric_density",
+      "id": "atmo_density",
+      "label": "Atmospheric Density",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "kg/m\u00b3",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=atmo_density"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.boost.critical",
+      "label": "Boost Reserves Critical",
+      "category": "Vehicle / Instruments",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=boost_critical"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.boost.engaged",
+      "label": "Boost Engaged",
+      "category": "Vehicle / Instruments",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=boost_engaged"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.boost.output",
+      "label": "Boost Output",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "0..1",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=boost_output"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.boost.reserves",
+      "label": "Boost Reserves",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "0..1",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=boost_reserves"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.g_meter",
+      "label": "G Meter",
+      "category": "Vehicle / Instruments",
+      "type": "gauge",
+      "unit": "G",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": "Gauge (vehicle.state.flight.instruments.g_meter.current / vehicle.state.flight.instruments.g_meter.max)"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.g_meter.current",
+      "label": "G-Force",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "G",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=g_current"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.g_meter.max",
+      "label": "Peak G-Force",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "G",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=g_max"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.heading",
+      "id": "heading",
+      "label": "Heading",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "\u00b0",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=heading"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.hydrogen_fuel",
+      "label": "Hydrogen Fuel",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "%",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=h2_fuel"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.quantum_fuel",
+      "label": "Quantum Fuel",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "%",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=qt_fuel"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.radar_altitude",
+      "label": "Radar Altitude",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "m",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=radar_alt"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.speed",
+      "label": "Speed",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "km/h",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=speed"
+    },
+    {
+      "path": "vehicle.state.flight.instruments.vertical_speed_indicator",
+      "id": "vsi",
+      "label": "Vertical Speed",
+      "category": "Vehicle / Instruments",
+      "type": "float",
+      "unit": "m/s",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=vsi"
+    },
+    {
+      "path": "vehicle.state.master_mode.mode",
+      "label": "Master Mode",
+      "category": "Vehicle / Master Mode",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "VehicleMasterMode",
+      "enum_values": [
+        "UNSPECIFIED"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=master_mode"
+    },
+    {
+      "path": "vehicle.state.master_mode.spooled",
+      "label": "Master Mode Spooled",
+      "category": "Vehicle / Master Mode",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=master_spooled"
+    },
+    {
+      "path": "vehicle.state.power.coolers",
+      "label": "Coolers",
+      "category": "Vehicle / Power",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=pwr_coolers"
+    },
+    {
+      "path": "vehicle.state.power.engines",
+      "label": "Engines",
+      "category": "Vehicle / Power",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access={'Toggle': 'v_power_toggle_thrusters'} | id=pwr_engines"
+    },
+    {
+      "path": "vehicle.state.power.gravity_generators",
+      "label": "Gravity Generators",
+      "category": "Vehicle / Power",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=pwr_gravity_gen"
+    },
+    {
+      "path": "vehicle.state.power.life_support",
+      "label": "Life Support",
+      "category": "Vehicle / Power",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=pwr_life_support"
+    },
+    {
+      "path": "vehicle.state.power.powerplants",
+      "label": "Powerplants",
+      "category": "Vehicle / Power",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=pwr_plants"
+    },
+    {
+      "path": "vehicle.state.power.sensors",
+      "label": "Sensors",
+      "category": "Vehicle / Power",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=pwr_sensors"
+    },
+    {
+      "path": "vehicle.state.power.shield_emitters",
+      "label": "Shield Emitters",
+      "category": "Vehicle / Power",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=pwr_shield_emitters"
+    },
+    {
+      "path": "vehicle.state.power.shield_generators",
+      "label": "Shield Generators",
+      "category": "Vehicle / Power",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access={'Toggle': 'v_power_toggle_shields'} | id=pwr_shields"
+    },
+    {
+      "path": "vehicle.state.power.weapons",
+      "label": "Weapons Power",
+      "category": "Vehicle / Power",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access={'Toggle': 'v_power_toggle_weapons'} | id=pwr_weapons"
+    },
+    {
+      "path": "vehicle.state.quantum_travel.calibration_ratio",
+      "label": "Quantum Calibration",
+      "category": "Vehicle / Quantum Travel",
+      "type": "float",
+      "unit": "%",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=qt_calib"
+    },
+    {
+      "path": "vehicle.state.quantum_travel.destination.display_name",
+      "id": "qt_dest",
+      "label": "Quantum Destination",
+      "category": "Vehicle / Quantum Travel",
+      "type": "enum",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=qt_dest"
+    },
+    {
+      "path": "vehicle.state.quantum_travel.eta_seconds",
+      "id": "qt_eta",
+      "label": "Quantum Arrival In",
+      "category": "Vehicle / Quantum Travel",
+      "type": "float",
+      "unit": "s",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=qt_eta"
+    },
+    {
+      "path": "vehicle.state.quantum_travel.remaining_distance_m",
+      "id": "qt_dist",
+      "label": "Quantum Distance Left",
+      "category": "Vehicle / Quantum Travel",
+      "type": "float",
+      "unit": "m",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access=ReadOnly | id=qt_dist"
+    },
+    {
+      "path": "vehicle.state.quantum_travel.spool_ratio",
+      "label": "Quantum Spool",
+      "category": "Vehicle / Quantum Travel",
+      "type": "float",
+      "unit": "%",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=qt_spool"
+    },
+    {
+      "path": "vehicle.state.quantum_travel.state",
+      "label": "Quantum Travel",
+      "category": "Vehicle / Quantum Travel",
+      "type": "enum",
+      "unit": "",
+      "enum_name": "QuantumTravelState",
+      "enum_values": [
+        "OFF",
+        "IDLE",
+        "ALIGNING",
+        "TRAVELING",
+        "COOLDOWN"
+      ],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=qt_state"
+    },
+    {
+      "path": "vehicle.state.shields.faces",
+      "label": "Faces",
+      "category": "Vehicle / Shields",
+      "type": "repeated_float",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": ""
+    },
+    {
+      "path": "vehicle.state.shields.level",
+      "label": "Shield Level",
+      "category": "Vehicle / Shields",
+      "type": "float",
+      "unit": "%",
+      "enum_values": [],
+      "source": "local_toml:fields.toml",
+      "description": "access=ReadOnly | id=shields"
+    },
+    {
+      "path": "weapons.preset_index",
+      "label": "Preset Index",
+      "category": "Weapons",
+      "type": "int",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": ""
+    },
+    {
+      "path": "weapons.preset_name",
+      "label": "Preset Name",
+      "category": "Weapons",
+      "type": "string",
+      "unit": "",
+      "enum_values": [],
+      "source": "bridge_schema",
+      "description": ""
+    },
+    {
+      "path": "weapons.settings.gimbals_locked",
+      "id": "wpn_gimbal",
+      "label": "Weapon Gimbals",
+      "category": "Weapons",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': {'action': 'v_weapon_gimbals_state_toggle', 'invert': True}} | id=wpn_gimbal"
+    },
+    {
+      "path": "weapons.settings.magnified_ui",
+      "id": "wpn_magnified",
+      "label": "Magnified Weapon UI",
+      "category": "Weapons",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_weapon_ui_scale_toggle'} | id=wpn_magnified"
+    },
+    {
+      "path": "weapons.settings.precision_lines",
+      "id": "wpn_prec_lines",
+      "label": "Precision Aiming Lines",
+      "category": "Weapons",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_weapon_pip_prec_line_toggle'} | id=wpn_prec_lines"
+    },
+    {
+      "path": "weapons.settings.staggered_fire",
+      "id": "wpn_stagger",
+      "label": "Staggered Fire",
+      "category": "Weapons",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_weapon_staggered_fire_toggle'} | id=wpn_stagger"
+    },
+    {
+      "path": "weapons.settings.use_fading_pips",
+      "id": "wpn_pip_fade",
+      "label": "Fading Pips",
+      "category": "Weapons",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_weapon_pip_fade_toggle'} | id=wpn_pip_fade"
+    },
+    {
+      "path": "weapons.settings.use_lag_pips",
+      "id": "wpn_lag_pip",
+      "label": "Lag Pips",
+      "category": "Weapons",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_weapon_pip_toggle_lead_lag'} | id=wpn_lag_pip"
+    },
+    {
+      "path": "weapons.settings.use_single_pips",
+      "id": "wpn_single_pip",
+      "label": "Single Pip Mode",
+      "category": "Weapons",
+      "type": "bool",
+      "unit": "",
+      "enum_values": [],
+      "source": "cig_sdk_fields_toml",
+      "description": "access={'Toggle': 'v_weapon_pip_combination_type_toggle'} | id=wpn_single_pip"
+    }
+  ],
+  "enums": {
+    "VehicleType": [
+      "SPACESHIP",
+      "GROUND",
+      "GRAVLEV",
+      "BOAT"
+    ],
+    "DeploymentState": [
+      "RETRACTED",
+      "DEPLOYING",
+      "DEPLOYED",
+      "RETRACTING"
+    ],
+    "VehicleMasterMode": [
+      "NAVIGATION",
+      "SCM",
+      "STEALTH"
+    ],
+    "ActorLocomotionState": [
+      "ON_FOOT",
+      "EVA",
+      "SEATED"
+    ],
+    "ActorCrewRole": [
+      "PILOT",
+      "GUNNER",
+      "CREW"
+    ],
+    "ActorOperatorMode": [
+      "INACTIVE",
+      "FLIGHT",
+      "COMBAT",
+      "TURRET",
+      "MISSILE",
+      "SCANNING",
+      "MINING",
+      "QUANTUM_NAVIGATION",
+      "REFUEL",
+      "SALVAGE"
+    ],
+    "QuantumTravelState": [
+      "OFF",
+      "IDLE",
+      "ALIGNING",
+      "TRAVELING",
+      "COOLDOWN"
+    ],
+    "GameState": [
+      "FRONT_END",
+      "LOADING",
+      "IN_GAME"
+    ],
+    "AnnunciatorState": [
+      "NOMINAL",
+      "OFF",
+      "MINOR_FLASHING",
+      "MINOR_ON",
+      "MAJOR_FLASHING",
+      "MAJOR_ON"
+    ]
+  }
+}
