@@ -1,0 +1,655 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "id": "leg_mot_engine_start",
+      "name": "Motor: Engine Start",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.power.engines",
+          "op": "rising_edge",
+          "value": true
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_engine_start",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_engine_off",
+      "name": "Motor: Engine Off",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.power.engines",
+          "op": "falling_edge",
+          "value": false
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_engine_off",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_mode_nav",
+      "name": "Motor: Switch to NAV",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.master_mode.mode",
+          "op": "changed_to",
+          "value": "NAVIGATION"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "sc_mm_2x",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_mode_scm",
+      "name": "Motor: Switch to SCM",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.master_mode.mode",
+          "op": "changed_to",
+          "value": "SCM"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "sc_mm_2x",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_mode_stealth",
+      "name": "Motor: Switch to STEALTH",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.master_mode.mode",
+          "op": "changed_to",
+          "value": "STEALTH"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_mode_nav",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_gear_deploy",
+      "name": "Motor: Gear Deploy",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.flight.state.gear",
+          "op": "changed_to",
+          "value": "DEPLOYING"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_gear_deploy",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_gear_retract",
+      "name": "Motor: Gear Retract",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.flight.state.gear",
+          "op": "changed_to",
+          "value": "RETRACTING"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_gear_retract",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_vtol_moving",
+      "name": "Motor: VTOL Transition",
+      "enabled": true,
+      "priority": 1,
+      "logic": "OR",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.flight.state.vtol",
+          "op": "changed_to",
+          "value": "DEPLOYING"
+        },
+        {
+          "field": "vehicle.state.flight.state.vtol",
+          "op": "changed_to",
+          "value": "RETRACTING"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_door_open",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_touchdown",
+      "name": "Motor: Touchdown",
+      "enabled": true,
+      "priority": 0,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.flight.state.is_landed",
+          "op": "rising_edge",
+          "value": true
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "sc_landed_3x",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_takeoff",
+      "name": "Motor: Takeoff",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.flight.state.is_landed",
+          "op": "falling_edge",
+          "value": false
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_boost_dash",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_boost_active",
+      "name": "Motor: Boost Engaged",
+      "enabled": true,
+      "priority": 2,
+      "logic": "AND",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "vehicle.state.flight.instruments.boost.engaged",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "sc_boost_kick",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_boost_critical",
+      "name": "Motor: Boost Critical",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "vehicle.state.flight.instruments.boost.critical",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "sc_boost_crit_pulse",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_gunfire",
+      "name": "Motor: Gunfire FFB",
+      "enabled": true,
+      "priority": 2,
+      "logic": "AND",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "force_feedback.gunfire",
+          "op": "gt",
+          "value": 0.05
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_gatling",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_stick_shaker",
+      "name": "Motor: Stick Shaker",
+      "enabled": true,
+      "priority": 2,
+      "logic": "AND",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "force_feedback.stick_shaker",
+          "op": "gt",
+          "value": 0.05
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "sc_stick_shaker",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_hull_hit",
+      "name": "Motor: Hull Hit",
+      "enabled": true,
+      "priority": 0,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.health",
+          "op": "delta_drop",
+          "value": 0.01
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_hull_hit",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_shield_hit_minor",
+      "name": "Motor: Shield Hit (Minor)",
+      "enabled": true,
+      "priority": 0,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.annunciators.hit",
+          "op": "changed_to",
+          "value": "MINOR_FLASHING"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_shield_hit",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_shield_hit_major",
+      "name": "Motor: Shield Hit (Major)",
+      "enabled": true,
+      "priority": 0,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.annunciators.hit",
+          "op": "changed_to",
+          "value": "MAJOR_FLASHING"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_hull_hit",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_missile_lock",
+      "name": "Motor: Missile Lock",
+      "enabled": false,
+      "priority": 1,
+      "logic": "OR",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "vehicle.state.annunciators.misl",
+          "op": "eq",
+          "value": "MAJOR_FLASHING"
+        },
+        {
+          "field": "vehicle.state.annunciators.misl",
+          "op": "eq",
+          "value": "MAJOR_ON"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_missile_lock",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_overheat_warn",
+      "name": "Motor: Overheat / Cooler Warn",
+      "enabled": false,
+      "priority": 1,
+      "logic": "OR",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "vehicle.state.annunciators.cool",
+          "op": "eq",
+          "value": "MAJOR_FLASHING"
+        },
+        {
+          "field": "vehicle.state.annunciators.cool",
+          "op": "eq",
+          "value": "MAJOR_ON"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_overheat_warning",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_quantum_spool",
+      "name": "Motor: Quantum Spool",
+      "enabled": true,
+      "priority": 2,
+      "logic": "AND",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "vehicle.state.quantum_travel.state",
+          "op": "eq",
+          "value": "ALIGNING"
+        },
+        {
+          "field": "vehicle.state.quantum_travel.spool_ratio",
+          "op": "gt",
+          "value": 0.01
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_quantum_spool_jump",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_quantum_jump",
+      "name": "Motor: Quantum Jump",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "one_shot",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 250,
+      "conditions": [
+        {
+          "field": "vehicle.state.quantum_travel.state",
+          "op": "changed_to",
+          "value": "TRAVELING"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "res_boost_dash",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_quantum_travel",
+      "name": "Motor: Quantum Travel Cruise",
+      "enabled": false,
+      "priority": 2,
+      "logic": "AND",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "vehicle.state.quantum_travel.state",
+          "op": "eq",
+          "value": "TRAVELING"
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "sc_qt_spool",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_gforce_range_1",
+      "name": "Motor: G-Force 6.5-10.5G",
+      "enabled": true,
+      "priority": 2,
+      "logic": "AND",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 400,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "vehicle.state.flight.instruments.g_meter.current",
+          "op": "in_range",
+          "value": 6.5,
+          "value2": 10.5
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "sc_gforce_heartbeat",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "leg_mot_gforce_range_2",
+      "name": "Motor: G-Force 10.6-35.0G",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 400,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "vehicle.state.flight.instruments.g_meter.current",
+          "op": "in_range",
+          "value": 10.6,
+          "value2": 35.0
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "sc_gforce_heartbeat_copy_735",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "rule_qt_spooling",
+      "name": "Quantum Spooling",
+      "enabled": true,
+      "priority": 2,
+      "logic": "AND",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "vehicle.state.master_mode.mode",
+          "op": "eq",
+          "value": "NAVIGATION"
+        },
+        {
+          "field": "vehicle.state.quantum_travel.state",
+          "op": "neq",
+          "value": "TRAVELING"
+        },
+        {
+          "field": "vehicle.state.quantum_travel.state",
+          "op": "neq",
+          "value": "COOLDOWN"
+        },
+        {
+          "field": "vehicle.state.quantum_travel.spool_ratio",
+          "op": "gt",
+          "value": 0.01
+        },
+        {
+          "field": "vehicle.state.quantum_travel.spool_ratio",
+          "op": "lt",
+          "value": 0.99
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "sc_qt_spool_curve",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    },
+    {
+      "id": "rule_qt_aligned",
+      "name": "Quantum Aligned / Ready",
+      "enabled": true,
+      "priority": 1,
+      "logic": "AND",
+      "trigger_mode": "while_true",
+      "hysteresis_ms": 0,
+      "cooldown_ms": 0,
+      "conditions": [
+        {
+          "field": "vehicle.state.quantum_travel.state",
+          "op": "neq",
+          "value": "TRAVELING"
+        },
+        {
+          "field": "vehicle.state.quantum_travel.state",
+          "op": "neq",
+          "value": "COOLDOWN"
+        },
+        {
+          "field": "vehicle.state.quantum_travel.calibration_ratio",
+          "op": "gte",
+          "value": 0.99
+        }
+      ],
+      "actions": {
+        "led_profile_id": "",
+        "motor_profile_id": "sc_qt_aligned_curve",
+        "ship_filter": "",
+        "oled_profile_id": ""
+      }
+    }
+  ]
+}
